@@ -1,0 +1,20 @@
+[package]
+name = "portfolio-api"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+actix-web = "4"
+vercel_runtime = { version = "2" } # handles communicating with Vercel's function bridge
+
+# Each handler has to be specified as [[bin]]
+# Note that you need to provide unique names for each binary
+[[bin]]
+name = "hello"
+path = "api/hello.rs"
+ 
+# This section configures settings for the release profile, which optimizes the build for performance.
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = 3
